@@ -1,15 +1,4 @@
-# 🎨 **Item Gallery** — Your Digital Collection Hub
-
----
-
-## 🌟 **Quick Stats**
-
-```
-📊 850+ Items Collected
-👥 150+ Active Collectors
-🎯 99.8% Uptime
-⚡ Fast API Response < 100ms
-```
+# 🎨 **Code Snippets Hub** — Your Digital Collection Hub
 
 ---
 
@@ -52,7 +41,7 @@ pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-🔗 **[Live Demo](https://your-app.onrender.com)** | 📚 **[Full Docs](https://your-docs.com)**
+🔗 **[Live Demo](https://appfast-3.onrender.com)** | 📚 **[Full Docs](https://github.com/Gabryelf/AppFast/wiki)**
 
 ---
 
@@ -98,21 +87,9 @@ Code Quality:  ███████░░░ 75%
 
 <div align="center">
 
-**Found a bug?** 🐛 [Report Issue](https://github.com/your/repo/issues)  
-**Have an idea?** 💡 [Suggest Feature](https://github.com/your/repo/discussions)  
-**Want to help?** 🤝 [Contribute](https://github.com/your/repo/blob/main/CONTRIBUTING.md)
-
-</div>
-
----
-
-## 📞 **Connect With Us**
-
-<div align="center">
-
-[![Discord](https://img.shields.io/badge/Discord-Join-7289DA?logo=discord)](https://discord.gg/)
-[![Twitter](https://img.shields.io/badge/Twitter-Follow-1DA1F2?logo=twitter)](https://twitter.com/)
-[![GitHub Stars](https://img.shields.io/github/stars/your/repo?style=social)](https://github.com/your/repo)
+**Found a bug?** 🐛 [Report Issue](https://github.com/Gabryelf/AppFast/issues)  
+**Have an idea?** 💡 [Suggest Feature](https://github.com/Gabryelf/AppFast/discussions)  
+**Want to help?** 🤝 [Contribute](https://github.com/Gabryelf/AppFast/blob/main/CONTRIBUTING.md)
 
 </div>
 
@@ -138,7 +115,7 @@ Last Updated: December 2024
 ### 🎉 **Happy Collecting!**
 **Every item tells a story. What's yours?**
 
-[![Deploy on Render](https://img.shields.io/badge/Deploy%20on-Render-46E3B7?logo=render&logoColor=white)](https://render.com/deploy)
+[![Deploy on Render](https://img.shields.io/badge/Deploy%20on-Render-46E3B7?logo=render&logoColor=white)](https://appfast-3.onrender.com)
 
 </div>
 
