@@ -99,10 +99,10 @@ Code Quality:  ███████░░░ 75%
 
 ```yaml
 License: MIT
-Author: Your Name
-Version: 1.0.0
+Author: Gabryelf
+Version: 0.0.4
 Status: Active Development
-Last Updated: December 2024
+Last Updated: December 2025
 ```
 
 **Built with ❤️ for the developer community.**  
@@ -121,4 +121,4 @@ Last Updated: December 2024
 
 ---
 
-*© 2024 Item Gallery Project. Made for learning and sharing.*
+*© 2025 Item Gallery Project & Code Snippets Hub. Made for learning and sharing.*
