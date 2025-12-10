@@ -179,7 +179,7 @@ def create_article(
 
 | Метод | Эндпоинт | Описание |
 |-------|----------|----------|
-| `GET` | `/api/v1/items` | Получить список с пагинацией |
+| `GET` | `/api/v1/items` | Получить список предметов |
 | `POST` | `/api/v1/items` | Создать новый элемент |
 | `GET` | `/api/v1/items/{id}` | Получить элемент по ID |
 | `PUT` | `/api/v1/items/{id}` | Полное обновление элемента |
@@ -205,7 +205,6 @@ http://localhost:8000/redoc # ReDoc
 |------|------------|
 | `requirements.txt` | Зависимости Python |
 | `runtime.txt` | Версия Python (опционально) |
-| `render.yaml` | Конфигурация инфраструктуры (Blueprint) |
 | `.env.example` | Шаблон переменных окружения |
 
 ### **🚀 Шаг 10: Деплой на Render.com (1-2 часа)**
@@ -225,26 +224,10 @@ http://localhost:8000/redoc # ReDoc
 
 ---
 
-## 🏗️ **Рекомендуемая архитектура**
-
-### **📁 Идеальная структура проекта**
-
-### **🔗 Паттерны проектирования для использования**
-
-| Паттерн | Применение | Преимущество |
-|---------|------------|--------------|
-| **Repository** | Доступ к данным через единый интерфейс | Изоляция бизнес-логики от БД |
-| **Dependency Injection** | Внедрение зависимостей через Depends() | Тестируемость, гибкость |
-| **Factory Method** | Создание объектов БД | Упрощение создания сложных объектов |
-| **Strategy** | Разные алгоритмы валидации | Легкая замена логики |
-
----
-
 ## 🎨 **Рекомендации по качеству кода**
 
 ### **✨ Стиль и читаемость**
 ```python
-# ✅ ХОРОШО: Чистый, читаемый код
 def create_user(
     user_data: schemas.UserCreate,
     db: Session = Depends(get_db)
@@ -285,16 +268,6 @@ def create_user(
     db.refresh(db_user)
     
     return db_user
-
-# ❌ ПЛОХО: Смешанная логика, плохая читаемость
-def create_user(u, d):
-    if d.query(models.User).filter(models.User.email==u.email).first():
-        raise Exception("Exists")
-    hp = get_password_hash(u.password)
-    du = models.User(email=u.email, hashed_password=hp)
-    d.add(du)
-    d.commit()
-    return du
 ```
 
 ### **📊 Таблица лучших практик**
@@ -308,10 +281,10 @@ def create_user(u, d):
 | **Логирование** | Структурированные логи для отладки | `logger.info("User created: %s", user_id)` |
 | **Конфигурация** | Переменные окружения для секретов | `os.getenv("DATABASE_URL")` |
 
-### **🎯 Контрольный список качества кода**
+### **🎯 Контрольный список качества кода для избранных**
 - [ ] Все функции имеют type hints
-- [ ] Все публичные методы имеют docstrings
-- [ ] Код следует PEP8 (проверить black/flake8)
+- [ ] В каждом скрипте / классе есть документация (комментарии через )
+- [ ] Логические названия (интуитивные)
 - [ ] Нет закомментированного "мертвого" кода
 - [ ] Магические числа вынесены в константы
 - [ ] SQL-инъекции предотвращены параметризацией
@@ -331,42 +304,29 @@ def create_user(u, d):
 | **Pydantic v2** | Валидация и сериализация данных | [docs.pydantic.dev](https://docs.pydantic.dev) |
 | **Render Docs** | Деплой и управление инфраструктурой | [render.com/docs](https://render.com/docs) |
 
-### **🎓 Обучающие материалы**
-| Ресурс | Формат | Уровень |
-|--------|--------|---------|
-| **FastAPI Tutorial** | Интерактивное руководство | Начинающий |
-| **Full Stack FastAPI** | Полный проект с фронтендом | Средний |
-| **Test-Driven FastAPI** | Разработка через тестирование | Продвинутый |
-| **FastAPI Deployment** | Гайды по деплою на разные платформы | Средний |
-
-### **🛠️ Инструменты разработки**
-| Категория | Инструменты |
-|-----------|-------------|
-| **Тестирование API** | Postman, Insomnia, Thunder Client (VS Code) |
-| **База данных** | pgAdmin, DBeaver, TablePlus |
-| **Локальная БД** | Docker, Docker Compose |
-| **Форматирование кода** | Black, isort, flake8 |
-| **Мониторинг** | Render Logs, Sentry (опционально) |
 
 ### **🌟 Готовые примеры и шаблоны**
+- **[Lite Render FastAPI](https://github.com/KNIGHTPROJEKS-0/Web-Service-Fast-API)** - Простой пример развертывания на render.com
 - **[FastAPI Full Stack Template](https://github.com/tiangolo/full-stack-fastapi-template)** - Шаблон от создателя FastAPI
-- **[FastAPI React Template](https://github.com/awtkns/fastapi-react)** - FastAPI + React
+- **[FastAPI Social-Media](https://github.com/PradHolla/FastAPI-Application)** - FastAPI Social-Media
 - **[Awesome FastAPI](https://github.com/mjhea0/awesome-fastapi)** - Коллекция ресурсов
+- **[Stable Diffusion FastAPI](https://github.com/smthzch/stable-diffusion-app)** - Local AI сложное приложение для генерации
 
 ---
 
 ## 🏁 **Старт работы**
 
-1. **Склонируйте** пример проекта или создайте свой с нуля
+1. **Склонируйте** пример проекта (расширьте) или создайте свой с нуля
 2. **Следуйте** пошаговому плану выше
-3. **Документируйте** процесс в README.md
-4. **Задеплойте** на Render.com
+3. **Документируйте** процесс в README.md и wiki
+4. **Задеплойте** на Render.com приложение и DB
 5. **Представьте** результат с демонстрацией рабочего API
 
 ### **📞 Поддержка**
 - Создайте issue в вашем репозитории для вопросов
 - Используйте Stack Overflow с тегами `fastapi`, `python`
 - Консультируйтесь с документацией перед обращением за помощью
+- Для легкого фронтенда используйте шаблоны или генеративные нейросети
 
 ---
 
