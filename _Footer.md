@@ -35,7 +35,7 @@ item-gallery/
 
 ```bash
 # Clone & Run
-git clone <your-repo>
+git clone https://github.com/Gabryelf/AppFast.git
 cd item-gallery
 pip install -r requirements.txt
 uvicorn app.main:app --reload
